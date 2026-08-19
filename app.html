@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Çalışma Modu</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #0e0e10;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  #wm-idle {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 16px; color: #9a9aa0; text-align: center; padding: 24px;
+  }
+  #wm-idle h1 { font-size: 16px; font-weight: 600; color: #eee; margin: 0; }
+  #wm-idle p { font-size: 12.5px; line-height: 1.7; margin: 0; max-width: 320px; color: #9a9aa0; }
+  .wm-phrase { color: #7fb8ff; font-weight: 600; }
+
+  #wm-manual-controls { display: flex; gap: 10px; margin-top: 6px; }
+  .wm-btn {
+    padding: 9px 16px; border: 1px solid #333; border-radius: 8px;
+    background: #1b1b1e; color: #eee; font-size: 12.5px; cursor: pointer;
+  }
+  .wm-btn:hover { background: #262629; }
+  .wm-btn.wm-primary { background: #2e6fd9; border-color: #2e6fd9; }
+  .wm-btn.wm-primary:hover { background: #3a7be0; }
+
+  #wm-status {
+    position: fixed; bottom: 16px; left: 0; right: 0;
+    text-align: center; font-size: 11px; color: #666;
+    z-index: 1000; padding: 0 20px;
+  }
+  #wm-status.wm-error { color: #ff6b6b; }
+
+  #wm-black-layer {
+    position: fixed; inset: 0; background: #000; z-index: 500;
+  }
+  #wm-photo-layer {
+    position: fixed; inset: 0; background: #000; z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #wm-photo-img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  .wm-hidden { display: none !important; }
+
+  #wm-icon-bar {
+    position: fixed; top: 10px; right: 10px; z-index: 1000; display: flex; gap: 6px;
+  }
+  .wm-icon-btn {
+    width: 30px; height: 30px; border: none; border-radius: 6px;
+    background: rgba(255,255,255,0.08); color: #eee; font-size: 14px;
+    line-height: 30px; text-align: center; padding: 0; cursor: pointer; opacity: 0.7;
+  }
+  .wm-icon-btn:hover { opacity: 1; background: rgba(255,255,255,0.16); }
+  #wm-mic-btn.wm-active { background: rgba(220,40,40,0.85); opacity: 1; }
+  #wm-fullscreen-btn.wm-active { background: rgba(46,111,217,0.85); opacity: 1; }
+
+  #wm-settings-btn {
+    position: fixed; top: 10px; left: 10px; z-index: 1000;
+    width: 26px; height: 26px; border: none; border-radius: 6px;
+    background: rgba(255,255,255,0.06); color: #888; font-size: 12px;
+    line-height: 26px; text-align: center; padding: 0; cursor: pointer; opacity: 0.55;
+  }
+  #wm-settings-btn:hover { opacity: 1; }
+  #wm-file-input { display: none; }
+</style>
+</head>
+<body>
+
+  <div id="wm-idle">
+    <h1>Çalışma Modu Sesli Komut</h1>
+    <p>
+      Önce sağ üstteki <b>⛶</b> ikonuna basıp tam ekrana geç, sonra <b>🎤</b> ikonuna basıp
+      mikrofonu aç. Ardından söyle:<br /><br />
+      <span class="wm-phrase">"çalışma modunu başlat"</span> → fotoğraf gösterir<br />
+      <span class="wm-phrase">"çalışma modunu kapat"</span> → ekranı karartır
+    </p>
+    <p style="color:#666; font-size:11px;">Ses tanıma çalışmazsa aşağıdaki butonları kullanabilirsin:</p>
+    <div id="wm-manual-controls">
+      <button class="wm-btn wm-primary" id="wm-manual-photo">Fotoğrafı Göster</button>
+      <button class="wm-btn" id="wm-manual-black">Ekranı Karart</button>
+    </div>
+  </div>
+
+  <div id="wm-black-layer" class="wm-hidden"></div>
+
+  <div id="wm-photo-layer" class="wm-hidden">
+    <img id="wm-photo-img" alt="Çalışma modu fotoğrafı" />
+  </div>
+
+  <button id="wm-settings-btn" title="Fotoğrafı değiştir">⚙</button>
+  <input type="file" id="wm-file-input" accept="image/*" />
+
+  <div id="wm-icon-bar">
+    <button id="wm-fullscreen-btn" class="wm-icon-btn" title="Tam ekran">⛶</button>
+    <button id="wm-mic-btn" class="wm-icon-btn" title="Sesli komutu aç/kapat">🎤</button>
+  </div>
+
+  <div id="wm-status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
